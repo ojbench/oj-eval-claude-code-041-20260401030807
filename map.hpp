@@ -73,6 +73,10 @@ private:
     }
 
     Node* predecessor(Node* node) const {
+        if (node == header) {
+            // predecessor of end() is the rightmost node
+            return maximum(root);
+        }
         if (node->left) return maximum(node->left);
         Node* p = node->parent;
         while (p != header && node == p->left) {
